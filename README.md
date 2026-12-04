@@ -72,3 +72,6 @@ Frontend runs on `http://localhost:5173` and Backend API runs on `http://localho
 6. **Interview Scheduling, Evaluation & Real-Time Notifications:** Future date/time validation, reschedule/cancel, `.ics` calendar export & Google Calendar link, multi-round 100-point scorecard (`30 + 25 + 20 + 15 + 10`), Socket.IO real-time notifications, and MongoDB aggregation analytics for Recruiters & Admins.
 
 Password reset emails are not configured. In development (`NODE_ENV=development`), the reset token is returned by the API so the flow can be demonstrated; other environments never include the token.
+
+  link to this project:-
+  https://hire-sphere-ecru.vercel.app
