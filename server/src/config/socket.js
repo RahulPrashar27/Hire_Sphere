@@ -1,15 +1,14 @@
 const { Server } = require('socket.io');
 const jwt = require('jsonwebtoken');
+const { createCorsOptions } = require('./cors');
 
 let ioInstance = null;
 
 const initSocket = (httpServer) => {
   ioInstance = new Server(httpServer, {
-    cors: {
-      origin: process.env.CLIENT_URL || 'http://localhost:5173',
-      methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
-      credentials: true
-    }
+    cors: createCorsOptions({
+      methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE']
+    })
   });
 
   ioInstance.use((socket, next) => {
