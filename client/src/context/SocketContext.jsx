@@ -1,12 +1,13 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { useDispatch, useSelector } from 'react-redux';
+import { BASE_URL } from '../api/fetchClient';
 import { prependNotification } from '../store/slices/notificationsSlice';
 import { useToast } from './ToastContext';
 
 const SocketContext = createContext(null);
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+const SOCKET_URL = BASE_URL;
 
 export const SocketProvider = ({ children }) => {
   const dispatch = useDispatch();

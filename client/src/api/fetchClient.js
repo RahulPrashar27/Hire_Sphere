@@ -1,5 +1,9 @@
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-export const ASSET_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, '');
+const rawBaseUrl = (
+  typeof __APP_BASE_URL__ !== 'undefined' ? __APP_BASE_URL__ : 'http://localhost:5000'
+).trim();
+export const BASE_URL = rawBaseUrl.replace(/\/api\/?$/, '').replace(/\/+$/, '');
+export const API_BASE_URL = `${BASE_URL}/api`;
+export const ASSET_BASE_URL = BASE_URL;
 
 const request = async (method, path, body, options = {}) => {
   const url = new URL(`${API_BASE_URL}${path}`, window.location.origin);
